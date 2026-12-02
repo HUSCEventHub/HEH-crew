@@ -443,6 +443,11 @@ function handleRoute(){
     showHomeView();
     return;
   }
+
+  closeLoginModal();
+
+  if (members.length === 0) return;
+
   const id = decodeURIComponent(match[1]), m = members.find(x => x.id === id);
   if(!m){
     showHomeView();
@@ -501,4 +506,4 @@ loadMembers();
 </script>
 </body>
 </html>
-```[cite: 3]
+```[cite: 4]
