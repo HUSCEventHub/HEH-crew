@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081a33">
+<title>HUSC Event Hub | Crew Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="lgc.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#081a33;--navy2:#10294a;--gold:#f2c66d;--cream:#fff9ed;--ink:#14233a;--muted:#718096;--line:#e8eaf0;--white:#fff;--shadow:0 16px 45px rgba(8,26,51,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7fa;color:var(--ink);font-family:"Be Vietnam Pro",sans-serif}button,input,select{font:inherit}.shell{max-width:1240px;margin:auto;padding:0 28px}
+header{background:var(--navy);color:white;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(242,198,109,.18);border-radius:50%;right:-90px;top:-250px;box-shadow:0 0 0 35px rgba(242,198,109,.035),0 0 0 75px rgba(242,198,109,.025)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.12)}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;font-family:"Playfair Display";font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:#c5cfdd;font-weight:500;margin-top:3px}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-tag{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.admin-btn{background:rgba(242,198,109,.14);border:1px solid rgba(242,198,109,.45);color:var(--gold);padding:8px 14px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.admin-btn:hover{background:var(--gold);color:var(--navy)}
+.admin-badge{background:#1b4332;border:1px solid #40916c;color:#95d5b2;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:.08em}
+
+.hero{padding:66px 0 72px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:700;text-transform:uppercase}.hero h1{font:700 clamp(38px,6vw,68px)/1.05 "Playfair Display",serif;margin:16px 0 14px;max-width:720px}.hero p{color:#c4cedb;max-width:570px;line-height:1.8;font-size:14px;margin:0}.hero-bottom{display:flex;gap:12px;align-items:center;margin-top:30px}.hero-pill{border:1px solid rgba(242,198,109,.35);color:#f8e6bf;border-radius:99px;padding:9px 14px;font-size:11px}
+main{padding:34px 0 70px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.search-wrap{flex:1;min-width:220px;position:relative}.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8a96a8}.search{width:100%;height:48px;border:1px solid var(--line);background:white;border-radius:13px;padding:0 16px 0 43px;outline:none}.search:focus,select:focus{border-color:#d7b66e;box-shadow:0 0 0 3px rgba(242,198,109,.18)}select{height:48px;border:1px solid var(--line);background:white;border-radius:13px;padding:0 38px 0 14px;color:#405069;outline:none;min-width:170px}.countline{display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px;color:var(--muted);font-size:12px}.countline strong{color:var(--navy);font-size:14px}.members-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.member-card{background:white;border:1px solid #edf0f4;border-radius:17px;overflow:hidden;transition:.22s;cursor:pointer;box-shadow:0 5px 18px rgba(8,26,51,.035)}.member-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#ead5a7}.portrait{height:218px;background:linear-gradient(135deg,#e9edf2,#d8e0e9);position:relative;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;display:block}.portrait .initial{height:100%;display:grid;place-items:center;font:700 56px "Playfair Display";color:#aab5c3}.id-tag{position:absolute;left:12px;top:12px;background:rgba(8,26,51,.86);color:var(--gold);padding:7px 10px;border-radius:7px;font-size:10px;letter-spacing:.08em}.card-info{padding:16px}.member-name{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 7px;line-height:1.4}.member-team{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9a7531;font-weight:800}.card-meta{border-top:1px solid #f0f1f4;margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;color:#8490a1;font-size:10px}.empty,.loading,.error{grid-column:1/-1;background:white;border:1px dashed #d9dee7;border-radius:16px;padding:45px 20px;text-align:center;color:var(--muted);line-height:1.8}.error{color:#a33}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 22px}.section-heading h2{font:700 28px "Playfair Display";color:var(--navy);margin:0}.section-heading p{font-size:11px;color:var(--muted);margin:7px 0 0}
+footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter-spacing:.04em}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-inner strong{color:var(--gold)}
+
+/* profile subpage */
+.profile-page{display:none;min-height:65vh}.profile-page.active{display:block}.directory-page.hidden{display:none}
+.back{border:0;background:transparent;color:#8b6a2e;font-weight:700;padding:0;margin:8px 0 24px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.back.hidden{display:none !important}
+.profile-card{background:white;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(260px,38%) 1fr;max-width:930px;margin:0 auto}.profile-photo{background:linear-gradient(145deg,#e8edf3,#cfd8e4);min-height:490px;position:relative}.profile-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.profile-photo .initial{height:100%;min-height:490px;display:grid;place-items:center;font:700 90px "Playfair Display";color:#aab5c3}.profile-details{padding:clamp(25px,5vw,55px);display:flex;flex-direction:column;justify-content:center}.profile-kicker{color:#a27a33;letter-spacing:.2em;font-size:10px;font-weight:800}.profile-details h2{font:700 clamp(30px,4vw,43px) "Playfair Display";color:var(--navy);margin:12px 0 8px}.profile-id{color:#8b96a6;font-size:11px;letter-spacing:.13em}.gold-rule{height:2px;width:48px;background:var(--gold);margin:26px 0}.detail-list{display:grid;gap:18px}.detail-row label{display:block;font-size:9px;color:#8a96a8;text-transform:uppercase;letter-spacing:.16em;font-weight:800;margin-bottom:6px}.detail-row div{font-size:14px;color:#233650;font-weight:600}.crew-stamp{margin-top:35px;border:1px solid #e8d8b7;border-radius:10px;padding:13px 15px;color:#9a7531;font-size:10px;letter-spacing:.12em;display:inline-flex;align-self:flex-start}
+
+/* Admin Login Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,26,51,.65);backdrop-filter:blur(4px);display:none;place-items:center;z-index:999;padding:20px}
+.modal-backdrop.open{display:grid}
+.modal-box{background:white;width:100%;max-width:390px;border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(8,26,51,.25);position:relative}
+.modal-close{position:absolute;right:18px;top:16px;border:0;background:transparent;font-size:20px;color:#8a96a8;cursor:pointer}
+.modal-box h3{font:700 24px "Playfair Display";color:var(--navy);margin:0 0 6px}
+.modal-box p{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.form-group input{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 14px;outline:none}
+.form-group input:focus{border-color:#d7b66e;box-shadow:0 0 0 3px rgba(242,198,109,.18)}
+.login-submit{width:100%;height:46px;background:var(--navy);color:var(--gold);border:0;border-radius:11px;font-weight:700;font-size:13px;letter-spacing:.06em;cursor:pointer;margin-top:6px;transition:.2s}
+.login-submit:hover{background:var(--navy2)}
+.login-error{color:#c53030;font-size:12px;margin-top:10px;display:none;font-weight:600}
+
+@media(max-width:1000px){.members-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shell{padding:0 17px}.nav{height:66px}.nav-tag{display:none}.hero{padding:48px 0 52px}.hero h1{font-size:43px}.hero p{font-size:12px}.members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.portrait{height:180px}.card-info{padding:12px}.member-name{font-size:12px}.member-team{font-size:9px}.card-meta{font-size:9px}.toolbar{gap:8px}.search-wrap{flex-basis:100%}select{flex:1;min-width:0}.section-heading h2{font-size:24px}.profile-card{grid-template-columns:1fr;max-width:480px}.profile-photo{min-height:320px;height:320px}.profile-photo .initial{min-height:320px}.profile-details{padding:27px}.profile-details h2{font-size:33px}.footer-inner{display:block;line-height:2}}
+@media(max-width:370px){.members-grid{grid-template-columns:1fr}.portrait{height:260px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="nav">
+      <div class="brand"><div class="brand-mark"><img src="lgw.png" style="width:39px;height:39px;"></div><div>HUSC EVENT HUB<small>CREW DIRECTORY</small></div></div>
+      <div class="nav-right">
+        <div class="nav-tag">HUB IS IDEA - STAGE IS DREAM</div>
+        <span id="adminBadge" class="admin-badge" style="display:none">ADMIN</span>
+        <button id="authBtn" class="admin-btn">ĐĂNG NHẬP ADMIN</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="eyebrow">HUSC Event Hub</div>
+      <h1>Meet the<br>VEN's Crew.</h1>
+      <p>Mỗi thành viên là một mảnh ghép tạo nên bản sắc Nhà Ven. Khám phá những gương mặt, cá tính và hành trình đồng hành cùng CLB Tổ chức Sự kiện.</p>
+      <div class="hero-bottom"><span class="hero-pill">HUSC EVENT HUB</span><span class="hero-pill">MEMBER DATABASE</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section id="directoryPage" class="directory-page">
+    <div class="section-heading"><div><h2>Thành viên Nhà Ven</h2><p>Danh sách crew được cập nhật từ hệ thống dữ liệu CLB</p></div></div>
+    <div class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" class="search" type="search" placeholder="Tìm theo tên hoặc mã thành viên..."></div>
+      <select id="teamFilter" aria-label="Lọc theo ban"><option value="">Tất cả các ban</option></select>
+      <select id="sortSelect" aria-label="Sắp xếp"><option value="name">Tên A – Z</option><option value="newest">Thành viên mới</option><option value="oldest">Đồng hành lâu nhất</option></select>
+    </div>
+    <div class="countline"><span>CREW DIRECTORY</span><span><strong id="memberCount">—</strong> thành viên</span></div>
+    <div id="membersGrid" class="members-grid"><div class="loading">Đang tải danh sách thành viên...</div></div>
+  </section>
+
+  <section id="profilePage" class="profile-page">
+    <button class="back hidden" id="backButton">← QUAY LẠI DANH SÁCH</button>
+    <div id="profileContent"></div>
+  </section>
+</main>
+
+<!-- Modal Đăng nhập Admin -->
+<div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModalBtn" aria-label="Đóng">×</button>
+    <h3 id="modalTitle">Đăng nhập Admin</h3>
+    <p>Chỉ quản trị viên mới có quyền truy cập chi tiết hồ sơ thành viên và điều hướng trang tổng.</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="adminUser">Tài khoản</label>
+        <input id="adminUser" type="text" placeholder="Nhập tài khoản admin" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="adminPass">Mật khẩu</label>
+        <input id="adminPass" type="password" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="login-submit">XÁC NHẬN ĐĂNG NHẬP</button>
+      <div id="loginError" class="login-error">Sai tài khoản hoặc mật khẩu!</div>
+    </form>
+  </div>
+</div>
+
+<footer><div class="shell footer-inner"><div><strong>HUSC EVENT HUB</strong> · HUB IS IDEA - STAGE IS DREAM</div><div>© 2026 HUSC Event Hub. All rights reserved.</div></div></footer>
+
+<script>
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbye6TGvFDe25lEEoUbcHm5aTAsVZer7WExpv8h1bMLpKtS_yxjwncp94nwq9j0FxR_G/exec";
+
+// Thông tin tài khoản Admin
+const ADMIN_CREDENTIALS = {
+  username: "adminheh",
+  password: "hehxinchao"
+};
+
+let members = [];
+let pendingMemberId = null; // Lưu ID member nếu người dùng bấm vào thẻ trước khi đăng nhập
+
+const $ = (id) => document.getElementById(id);
+const clean = (v) => String(v ?? "").trim();
+
+function isAdminLoggedIn() {
+  return sessionStorage.getItem("ven_admin_auth") === "true";
+}
+
+function updateAuthUI() {
+  const logged = isAdminLoggedIn();
+  $("authBtn").textContent = logged ? "ĐĂNG XUẤT" : "ĐĂNG NHẬP ADMIN";
+  $("adminBadge").style.display = logged ? "inline-block" : "none";
+  
+  // Chỉ Admin mới thấy nút quay lại trang tổng
+  if (logged) {
+    $("backButton").classList.remove("hidden");
+  } else {
+    $("backButton").classList.add("hidden");
+  }
+}
+
+function openLoginModal(targetMemberId = null) {
+  pendingMemberId = targetMemberId;
+  $("loginError").style.display = "none";
+  $("loginForm").reset();
+  $("loginModal").classList.add("open");
+  setTimeout(() => $("adminUser").focus(), 50);
+}
+
+function closeLoginModal() {
+  $("loginModal").classList.remove("open");
+  pendingMemberId = null;
+}
+
+$("authBtn").addEventListener("click", () => {
+  if (isAdminLoggedIn()) {
+    sessionStorage.removeItem("ven_admin_auth");
+    updateAuthUI();
+    // Nếu đang ở trang chi tiết và đăng xuất, ẩn nút quay lại ngay lập tức
+    handleRoute();
+  } else {
+    openLoginModal();
+  }
+});
+
+$("closeModalBtn").addEventListener("click", closeLoginModal);
+$("loginModal").addEventListener("click", (e) => {
+  if (e.target === $("loginModal")) closeLoginModal();
+});
+
+$("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const user = clean($("adminUser").value);
+  const pass = clean($("adminPass").value);
+
+  if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
+    sessionStorage.setItem("ven_admin_auth", "true");
+    updateAuthUI();
+    const target = pendingMemberId;
+    closeLoginModal();
+    if (target) {
+      location.hash = "member=" + encodeURIComponent(target);
+    } else {
+      handleRoute();
+    }
+  } else {
+    $("loginError").style.display = "block";
+  }
+});
+
+function driveImageUrl(value){
+  const raw = clean(value);
+  if(!raw) return "";
+  if(raw.includes("drive.google.com") || raw.includes("docs.google.com")){
+    const match = raw.match(/(?:\/d\/|id=)([-\w]{20,})/);
+    if(match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  }
+  return raw;
+}
+function initials(name){return clean(name).split(/\s+/).slice(-2).map(x=>x[0]||"").join("").toUpperCase() || "V";}
+function dateDisplay(value){
+  if(!value) return "Chưa cập nhật";
+  const s=clean(value);
+  const d=new Date(s);
+  if(!Number.isNaN(d.getTime())) return new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
+  return s;
+}
+function escapeHTML(s){return clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function normalize(row){
+  return {
+    name:clean(row.name), birthday:clean(row.birthday), id:clean(row.id),
+    team:clean(row.team), joinDate:clean(row.joinDate), image:driveImageUrl(row.image)
+  };
+}
+async function loadMembers(){
+  if(SHEET_API_URL.startsWith("PASTE_")){
+    $("membersGrid").innerHTML='<div class="error">Website đã sẵn sàng giao diện. Hãy thêm URL Google Apps Script vào biến <b>SHEET_API_URL</b> trong file index.html để hiển thị dữ liệu thành viên.</div>';
+    $("memberCount").textContent="0"; return;
+  }
+  try{
+    const response=await fetch(SHEET_API_URL,{cache:"no-store"});
+    if(!response.ok) throw new Error("Không thể kết nối Google Sheet.");
+    const data=await response.json();
+    if(!Array.isArray(data)) throw new Error("Dữ liệu trả về không đúng định dạng.");
+    members=data.map(normalize).filter(m=>m.name && m.id);
+    populateTeams(); render();
+    handleRoute();
+  }catch(err){
+    $("membersGrid").innerHTML=`<div class="error">Không tải được dữ liệu. Vui lòng kiểm tra quyền truy cập Google Sheet và URL Apps Script.<br><small>${escapeHTML(err.message)}</small></div>`;
+  }
+}
+function populateTeams(){
+  const teams=[...new Set(members.map(m=>m.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"));
+  $("teamFilter").innerHTML='<option value="">Tất cả các ban</option>'+teams.map(t=>`<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join("");
+}
+function render(){
+  const q=$("searchInput").value.toLocaleLowerCase("vi").trim(), team=$("teamFilter").value;
+  let list=members.filter(m=>(!team||m.team===team)&&(!q||(m.name+" "+m.id+" "+m.team).toLocaleLowerCase("vi").includes(q)));
+  const sort=$("sortSelect").value;
+  if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+  if(sort==="newest"||sort==="oldest") list.sort((a,b)=>{const diff=new Date(b.joinDate)-new Date(a.joinDate);return sort==="newest"?diff:-diff;});
+  $("memberCount").textContent=list.length;
+  $("membersGrid").innerHTML=list.length?list.map(m=>`
+    <article class="member-card" tabindex="0" role="link" aria-label="Xem hồ sơ ${escapeHTML(m.name)}" data-id="${escapeHTML(m.id)}">
+      <div class="portrait">${m.image?`<img loading="lazy" src="${escapeHTML(m.image)}" alt="Ảnh ${escapeHTML(m.name)}" onerror="this.remove()">`:""}<div class="initial">${escapeHTML(initials(m.name))}</div><span class="id-tag">${escapeHTML(m.id)}</span></div>
+      <div class="card-info"><h3 class="member-name">${escapeHTML(m.name)}</h3><div class="member-team">${escapeHTML(m.team||"Chưa phân ban")}</div><div class="card-meta"><span>JOINED THE CREW</span><span>${escapeHTML(dateDisplay(m.joinDate))}</span></div></div>
+    </article>`).join(""):'<div class="empty">Không tìm thấy thành viên phù hợp.</div>';
+  
+  document.querySelectorAll(".member-card").forEach(card=>{
+    const open=()=>{
+      const memberId = card.dataset.id;
+      if (!isAdminLoggedIn()) {
+        // Yêu cầu đăng nhập Admin để xem chi tiết thông tin member
+        openLoginModal(memberId);
+        return;
+      }
+      location.hash="member="+encodeURIComponent(memberId);
+    };
+    card.addEventListener("click",open);
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  });
+}
+function handleRoute(){
+  updateAuthUI();
+  const match=location.hash.match(/^#member=(.*)$/);
+  if(!match){
+    $("directoryPage").classList.remove("hidden");
+    $("profilePage").classList.remove("active");
+    return;
+  }
+  const id=decodeURIComponent(match[1]),m=members.find(x=>x.id===id);
+  if(!m){
+    $("directoryPage").classList.remove("hidden");
+    $("profilePage").classList.remove("active");
+    return;
+  }
+
+  $("directoryPage").classList.add("hidden");
+  $("profilePage").classList.add("active");
+
+  // Kiểm soát hiển thị nút quay lại: Chỉ Admin mới có nút trở lại trang tổng
+  if (isAdminLoggedIn()) {
+    $("backButton").classList.remove("hidden");
+  } else {
+    $("backButton").classList.add("hidden");
+  }
+
+  $("profileContent").innerHTML=`
+    <article class="profile-card">
+      <div class="profile-photo">${m.image?`<img src="${escapeHTML(m.image)}" alt="Ảnh ${escapeHTML(m.name)}" onerror="this.remove()">`:""}<div class="initial">${escapeHTML(initials(m.name))}</div></div>
+      <div class="profile-details">
+        <div class="profile-kicker">HUSC EVENT HUB · OFFICIAL CREW</div>
+        <h2>${escapeHTML(m.name)}</h2><div class="profile-id">MEMBER ID · ${escapeHTML(m.id)}</div>
+        <div class="gold-rule"></div>
+        <div class="detail-list">
+          <div class="detail-row"><label>Ban hoạt động</label><div>${escapeHTML(m.team||"Chưa cập nhật")}</div></div>
+          <div class="detail-row"><label>Ngày sinh</label><div>${escapeHTML(dateDisplay(m.birthday))}</div></div>
+          <div class="detail-row"><label>Ngày gia nhập Nhà Ven</label><div>${escapeHTML(dateDisplay(m.joinDate))}</div></div>
+        </div>
+        <div class="crew-stamp">✦ &nbsp; GEN 0</div>
+      </div>
+    </article>`;
+}
+
+$("searchInput").addEventListener("input",render);
+$("teamFilter").addEventListener("change",render);
+$("sortSelect").addEventListener("change",render);
+$("backButton").addEventListener("click",()=>{
+  if(isAdminLoggedIn()) location.hash="";
+});
+window.addEventListener("hashchange",handleRoute);
+
+updateAuthUI();
+loadMembers();
+</script>
+</body>
+</html>
