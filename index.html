@@ -13,7 +13,7 @@
 :root{--navy:#081a33;--navy2:#10294a;--gold:#f2c66d;--cream:#fff9ed;--ink:#14233a;--muted:#718096;--line:#e8eaf0;--white:#fff;--shadow:0 16px 45px rgba(8,26,51,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7fa;color:var(--ink);font-family:"Be Vietnam Pro",sans-serif}button,input,select{font:inherit}.shell{max-width:1240px;margin:auto;padding:0 28px}
 header{background:var(--navy);color:white;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(242,198,109,.18);border-radius:50%;right:-90px;top:-250px;box-shadow:0 0 0 35px rgba(242,198,109,.035),0 0 0 75px rgba(242,198,109,.025)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.12)}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;font-family:"Playfair Display";font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:#c5cfdd;font-weight:500;margin-top:3px}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.12)}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;font-family:"Playfair Display";font-size:21px;overflow:hidden}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:#c5cfdd;font-weight:500;margin-top:3px}
 .nav-right{display:flex;align-items:center;gap:14px}
 .nav-tag{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
 .admin-btn{background:rgba(242,198,109,.14);border:1px solid rgba(242,198,109,.45);color:var(--gold);padding:8px 14px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:.2s}
@@ -35,7 +35,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 .home-lock-btn{background:var(--navy);color:var(--gold);border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:12px;letter-spacing:.08em;cursor:pointer;transition:.2s}
 .home-lock-btn:hover{background:var(--navy2)}
 
-/* profile subpage */
+/* profile subpage - Hiển thị trọn vẹn ảnh chân dung */
 .profile-page{display:none;min-height:65vh}.profile-page.active{display:block}.directory-page.hidden{display:none}
 .back{border:0;background:transparent;color:#8b6a2e;font-weight:700;padding:0;margin:8px 0 24px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .back.hidden{display:none !important}
@@ -58,6 +58,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 .form-group input:focus{border-color:#d7b66e;box-shadow:0 0 0 3px rgba(242,198,109,.18)}
 .login-submit{width:100%;height:46px;background:var(--navy);color:var(--gold);border:0;border-radius:11px;font-weight:700;font-size:13px;letter-spacing:.06em;cursor:pointer;margin-top:6px;transition:.2s}
 .login-submit:hover{background:var(--navy2)}
+.login-submit:disabled{opacity:.65;cursor:not-allowed}
 .login-error{color:#c53030;font-size:12px;margin-top:10px;display:none;font-weight:600}
 
 @media(max-width:1000px){.members-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -69,7 +70,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 <header>
   <div class="shell">
     <div class="nav">
-      <div class="brand"><div class="brand-mark"><img src="lgw.png" style="width:39px;height:39px;"></div><div>HUSC EVENT HUB<small>CREW DIRECTORY</small></div></div>
+      <div class="brand"><div class="brand-mark"><img src="lgw.png" alt="Logo" style="width:39px;height:39px;object-fit:contain"></div><div>HUSC EVENT HUB<small>CREW DIRECTORY</small></div></div>
       <div class="nav-right">
         <div class="nav-tag">HUB IS IDEA - STAGE IS DREAM</div>
         <span id="adminBadge" class="admin-badge" style="display:none">ADMIN</span>
@@ -86,7 +87,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 </header>
 
 <main class="shell">
-  <!-- Khung thông báo yêu cầu đăng nhập khi bật REQUIRE_LOGIN_ON_HOME -->
+  <!-- Màn hình khóa khi bật REQUIRE_LOGIN_ON_HOME -->
   <section id="homeLockScreen" class="home-lock" style="display:none">
     <div class="home-lock-icon">🔒</div>
     <h2>Khu vực nội bộ Nhà Ven</h2>
@@ -94,6 +95,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
     <button id="unlockHomeBtn" class="home-lock-btn">ĐĂNG NHẬP ĐỂ XEM</button>
   </section>
 
+  <!-- Trang danh sách thành viên -->
   <section id="directoryPage" class="directory-page">
     <div class="section-heading"><div><h2>Thành viên Nhà Ven</h2><p>Danh sách crew được cập nhật từ hệ thống dữ liệu CLB</p></div></div>
     <div class="toolbar">
@@ -105,6 +107,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
     <div id="membersGrid" class="members-grid"><div class="loading">Đang tải danh sách thành viên...</div></div>
   </section>
 
+  <!-- Trang chi tiết hồ sơ thành viên -->
   <section id="profilePage" class="profile-page">
     <button class="back hidden" id="backButton">← QUAY LẠI DANH SÁCH</button>
     <div id="profileContent"></div>
@@ -135,18 +138,13 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 <footer><div class="shell footer-inner"><div><strong>HUSC EVENT HUB</strong> · HUB IS IDEA - STAGE IS DREAM</div><div>© 2026 HUSC Event Hub. All rights reserved.</div></div></footer>
 
 <script>
-const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbye6TGvFDe25lEEoUbcHm5aTAsVZer7WExpv8h1bMLpKtS_yxjwncp94nwq9j0FxR_G/exec";
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz2StoI36F4GTQSsrZUWZQ8VgAC0dFCbba-Iyth70xgG356T0DfQj6wwOIJ9IxPw2Jg/exec";
 
 /* ================== TÙY CHỌN BẢO MẬT TRANG CHỦ ==================
    true  = Bắt buộc đăng nhập mới xem được danh sách ở trang chủ
    false = Cho phép xem trang chủ tự do, chỉ khóa trang chi tiết
 */
 const REQUIRE_LOGIN_ON_HOME = true;
-
-const ADMIN_CREDENTIALS = {
-  username: "adminheh",
-  password: "hehxinchao"
-};
 
 let members = [];
 let pendingMemberId = null;
@@ -199,23 +197,41 @@ $("loginModal").addEventListener("click", (e) => {
   if (e.target === $("loginModal")) closeLoginModal();
 });
 
-$("loginForm").addEventListener("submit", (e) => {
+$("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const user = clean($("adminUser").value);
   const pass = clean($("adminPass").value);
+  const submitBtn = $("loginForm").querySelector(".login-submit");
 
-  if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
-    sessionStorage.setItem("ven_admin_auth", "true");
-    updateAuthUI();
-    const target = pendingMemberId;
-    closeLoginModal();
-    if (target) {
-      location.hash = "member=" + encodeURIComponent(target);
+  $("loginError").style.display = "none";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "ĐANG KIỂM TRA...";
+
+  try {
+    const authUrl = `${SHEET_API_URL}?action=login&u=${encodeURIComponent(user)}&p=${encodeURIComponent(pass)}`;
+    const res = await fetch(authUrl, { cache: "no-store" });
+    const result = await res.json();
+
+    if (result && result.success) {
+      sessionStorage.setItem("ven_admin_auth", "true");
+      updateAuthUI();
+      const target = pendingMemberId;
+      closeLoginModal();
+      if (target) {
+        location.hash = "member=" + encodeURIComponent(target);
+      } else {
+        handleRoute();
+      }
     } else {
-      handleRoute();
+      $("loginError").textContent = "Sai tài khoản hoặc mật khẩu!";
+      $("loginError").style.display = "block";
     }
-  } else {
+  } catch (err) {
+    $("loginError").textContent = "Lỗi kết nối máy chủ xác thực!";
     $("loginError").style.display = "block";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "XÁC NHẬN ĐĂNG NHẬP";
   }
 });
 
