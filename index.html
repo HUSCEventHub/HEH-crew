@@ -27,7 +27,15 @@ main{padding:34px 0 70px}.toolbar{display:flex;gap:12px;align-items:center;flex-
 .portrait .initial{height:100%;display:grid;place-items:center;font:700 56px "Playfair Display";color:#aab5c3}.id-tag{position:absolute;left:12px;top:12px;background:rgba(8,26,51,.86);color:var(--gold);padding:7px 10px;border-radius:7px;font-size:10px;letter-spacing:.08em}.card-info{padding:16px}.member-name{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 7px;line-height:1.4}.member-team{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9a7531;font-weight:800}.card-meta{border-top:1px solid #f0f1f4;margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;color:#8490a1;font-size:10px}.empty,.loading,.error{grid-column:1/-1;background:white;border:1px dashed #d9dee7;border-radius:16px;padding:45px 20px;text-align:center;color:var(--muted);line-height:1.8}.error{color:#a33}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 22px}.section-heading h2{font:700 28px "Playfair Display";color:var(--navy);margin:0}.section-heading p{font-size:11px;color:var(--muted);margin:7px 0 0}
 footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter-spacing:.04em}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-inner strong{color:var(--gold)}
 
-/* profile subpage - Hiển thị trọn vẹn ảnh chân dung */
+/* Màn hình khóa trang chủ */
+.home-lock{background:white;border:1px solid #edf0f4;border-radius:22px;padding:64px 24px;text-align:center;box-shadow:var(--shadow);max-width:480px;margin:20px auto}
+.home-lock-icon{width:54px;height:54px;margin:0 auto 18px;border-radius:16px;background:rgba(242,198,109,.18);color:#8b6a2e;display:grid;place-items:center;font-size:22px;font-weight:800}
+.home-lock h2{font:700 26px "Playfair Display";color:var(--navy);margin:0 0 10px}
+.home-lock p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 24px}
+.home-lock-btn{background:var(--navy);color:var(--gold);border:0;padding:13px 26px;border-radius:12px;font-weight:700;font-size:12px;letter-spacing:.08em;cursor:pointer;transition:.2s}
+.home-lock-btn:hover{background:var(--navy2)}
+
+/* profile subpage */
 .profile-page{display:none;min-height:65vh}.profile-page.active{display:block}.directory-page.hidden{display:none}
 .back{border:0;background:transparent;color:#8b6a2e;font-weight:700;padding:0;margin:8px 0 24px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .back.hidden{display:none !important}
@@ -78,6 +86,14 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 </header>
 
 <main class="shell">
+  <!-- Khung thông báo yêu cầu đăng nhập khi bật REQUIRE_LOGIN_ON_HOME -->
+  <section id="homeLockScreen" class="home-lock" style="display:none">
+    <div class="home-lock-icon">🔒</div>
+    <h2>Khu vực nội bộ Nhà Ven</h2>
+    <p>Danh sách toàn bộ thành viên hiện đang được giới hạn quyền truy cập. Vui lòng đăng nhập tài khoản quản trị để tiếp tục.</p>
+    <button id="unlockHomeBtn" class="home-lock-btn">ĐĂNG NHẬP ĐỂ XEM</button>
+  </section>
+
   <section id="directoryPage" class="directory-page">
     <div class="section-heading"><div><h2>Thành viên Nhà Ven</h2><p>Danh sách crew được cập nhật từ hệ thống dữ liệu CLB</p></div></div>
     <div class="toolbar">
@@ -100,7 +116,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
   <div class="modal-box">
     <button class="modal-close" id="closeModalBtn" aria-label="Đóng">×</button>
     <h3 id="modalTitle">Đăng nhập Admin</h3>
-    <p>Chỉ quản trị viên mới có quyền truy cập chi tiết hồ sơ thành viên và điều hướng trang tổng.</p>
+    <p>Vui lòng nhập tài khoản quản trị viên để truy cập dữ liệu thành viên CLB.</p>
     <form id="loginForm">
       <div class="form-group">
         <label for="adminUser">Tài khoản</label>
@@ -120,6 +136,12 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 
 <script>
 const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbye6TGvFDe25lEEoUbcHm5aTAsVZer7WExpv8h1bMLpKtS_yxjwncp94nwq9j0FxR_G/exec";
+
+/* ================== TÙY CHỌN BẢO MẬT TRANG CHỦ ==================
+   true  = Bắt buộc đăng nhập mới xem được danh sách ở trang chủ
+   false = Cho phép xem trang chủ tự do, chỉ khóa trang chi tiết
+*/
+const REQUIRE_LOGIN_ON_HOME = true;
 
 const ADMIN_CREDENTIALS = {
   username: "adminheh",
@@ -171,6 +193,7 @@ $("authBtn").addEventListener("click", () => {
   }
 });
 
+$("unlockHomeBtn").addEventListener("click", () => openLoginModal());
 $("closeModalBtn").addEventListener("click", closeLoginModal);
 $("loginModal").addEventListener("click", (e) => {
   if (e.target === $("loginModal")) closeLoginModal();
@@ -267,21 +290,33 @@ function render(){
     card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
   });
 }
+
+function showHomeView() {
+  $("profilePage").classList.remove("active");
+  if (REQUIRE_LOGIN_ON_HOME && !isAdminLoggedIn()) {
+    $("directoryPage").classList.add("hidden");
+    $("homeLockScreen").style.display = "block";
+    openLoginModal();
+  } else {
+    $("homeLockScreen").style.display = "none";
+    $("directoryPage").classList.remove("hidden");
+  }
+}
+
 function handleRoute(){
   updateAuthUI();
   const match=location.hash.match(/^#member=(.*)$/);
   if(!match){
-    $("directoryPage").classList.remove("hidden");
-    $("profilePage").classList.remove("active");
+    showHomeView();
     return;
   }
   const id=decodeURIComponent(match[1]),m=members.find(x=>x.id===id);
   if(!m){
-    $("directoryPage").classList.remove("hidden");
-    $("profilePage").classList.remove("active");
+    showHomeView();
     return;
   }
 
+  $("homeLockScreen").style.display = "none";
   $("directoryPage").classList.add("hidden");
   $("profilePage").classList.add("active");
 
@@ -317,6 +352,7 @@ $("backButton").addEventListener("click",()=>{
 window.addEventListener("hashchange",handleRoute);
 
 updateAuthUI();
+handleRoute();
 loadMembers();
 </script>
 </body>
