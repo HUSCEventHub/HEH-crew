@@ -409,18 +409,21 @@ function render(){
   });
 
   const sort = $("sortSelect").value;
+  const compareIdAsc = (a, b) => a.id.localeCompare(b.id, "vi", { numeric: true, sensitivity: "base" });
+
   if (sort === "name") {
-    list.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+    list.sort((a, b) => compareIdAsc(a, b) || a.name.localeCompare(b.name, "vi"));
   } else if (sort === "oldest" || sort === "newest") {
     list.sort((a, b) => {
       const timeA = parseDateValue(a.joinDate);
       const timeB = parseDateValue(b.joinDate);
 
-      if (timeA === null && timeB === null) return 0;
+      if (timeA === null && timeB === null) return compareIdAsc(a, b);
       if (timeA === null) return 1;
       if (timeB === null) return -1;
 
-      return sort === "oldest" ? timeA - timeB : timeB - timeA;
+      const diff = sort === "oldest" ? timeA - timeB : timeB - timeA;
+      return diff !== 0 ? diff : compareIdAsc(a, b);
     });
   }
 
