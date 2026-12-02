@@ -41,6 +41,9 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
 .profile-page{display:none;min-height:65vh}.profile-page.active{display:block}.directory-page.hidden{display:none}
 .back{border:0;background:transparent;color:#8b6a2e;font-weight:700;padding:0;margin:8px 0 24px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .back.hidden{display:none !important}
+.profile-loading{background:white;border-radius:22px;padding:70px 24px;text-align:center;box-shadow:var(--shadow);max-width:930px;margin:0 auto;color:var(--muted);font-size:13px}
+.spinner{width:34px;height:34px;border:3px solid #e8eaf0;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
 .profile-card{background:white;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(280px,42%) 1fr;max-width:930px;margin:0 auto;align-items:stretch}
 .profile-photo{background:linear-gradient(145deg,#e8edf3,#cfd8e4);position:relative;display:flex;align-items:center;justify-content:center;min-height:380px}
 .profile-photo img{width:100%;height:auto;display:block;position:relative;z-index:1}
@@ -85,7 +88,7 @@ footer{background:var(--navy);color:#b9c4d2;padding:25px 0;font-size:10px;letter
     <div class="hero">
       <div class="eyebrow">HUSC Event Hub</div>
       <h1>Meet the<br>VEN's Crew.</h1>
-      <p>Mỗi thành viên là một mảnh ghép tạo nên bản sắc Nhà Ven. Khám phá những gương mặt, cá tính và hành trình đồng hành cùng CLB Tổ chức Sự kiện.</p>
+      <p>Mỗi thành viên là một mảnh ghép tạo nên bản sắc Nhà Ven. Cùng khám phá thành viên và hành trình đồng hành cùng CLB Tổ chức Sự kiện.</p>
       <div class="hero-bottom"><span class="hero-pill">HUSC EVENT HUB</span><span class="hero-pill">MEMBER DATABASE</span></div>
     </div>
   </div>
@@ -158,6 +161,7 @@ const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby9hyxcIW9rna0Yq8
 const REQUIRE_LOGIN_ON_HOME = true;
 
 let members = [];
+let isLoading = true;
 let pendingMemberId = null;
 
 const $ = (id) => document.getElementById(id);
@@ -318,8 +322,11 @@ function normalize(row){
 
 async function loadMembers(){
   if(SHEET_API_URL.startsWith("PASTE_")){
+    isLoading = false;
     $("membersGrid").innerHTML='<div class="error">Website đã sẵn sàng giao diện. Hãy thêm URL Google Apps Script vào biến <b>SHEET_API_URL</b> trong file index.html để hiển thị dữ liệu thành viên.</div>';
-    $("memberCount").textContent="0"; return;
+    $("memberCount").textContent="0";
+    handleRoute();
+    return;
   }
   try{
     const response=await fetch(SHEET_API_URL,{cache:"no-store"});
@@ -327,12 +334,15 @@ async function loadMembers(){
     const data=await response.json();
     if(!Array.isArray(data)) throw new Error("Dữ liệu trả về không đúng định dạng.");
     members=data.map(normalize).filter(m=>m.name && m.id);
+    isLoading = false;
     populateTeams();
     populateGenOrNkFilter();
     render();
     handleRoute();
   }catch(err){
+    isLoading = false;
     $("membersGrid").innerHTML=`<div class="error">Không tải được dữ liệu. Vui lòng kiểm tra quyền truy cập Google Sheet và URL Apps Script.<br><small>${escapeHTML(err.message)}</small></div>`;
+    handleRoute();
   }
 }
 
@@ -445,15 +455,6 @@ function handleRoute(){
   }
 
   closeLoginModal();
-
-  if (members.length === 0) return;
-
-  const id = decodeURIComponent(match[1]), m = members.find(x => x.id === id);
-  if(!m){
-    showHomeView();
-    return;
-  }
-
   $("homeLockScreen").style.display = "none";
   $("directoryPage").classList.add("hidden");
   $("profilePage").classList.add("active");
@@ -462,6 +463,22 @@ function handleRoute(){
     $("backButton").classList.remove("hidden");
   } else {
     $("backButton").classList.add("hidden");
+  }
+
+  // Hiển thị màn hình chờ trong lúc đang tải dữ liệu thành viên
+  if (isLoading) {
+    $("profileContent").innerHTML = `
+      <div class="profile-loading">
+        <div class="spinner"></div>
+        <div>Đang tải hồ sơ thành viên...</div>
+      </div>`;
+    return;
+  }
+
+  const id = decodeURIComponent(match[1]), m = members.find(x => x.id === id);
+  if(!m){
+    showHomeView();
+    return;
   }
 
   const isExec = isExecTeam(m.team);
